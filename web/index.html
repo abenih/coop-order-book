@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Co-op Order Book: group purchase escrow on Gno.land</title>
+<meta name="description" content="Members pool money for one bulk order. Deposit at full funding, balance after delivery quorum, refunds if the deadline passes short.">
+<link rel="stylesheet" href="styles.css">
+<style>:focus-visible{outline:3px solid #d99a26;outline-offset:2px}</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="kicker">Gnome Tavern build &middot; Gno.land realm + ledger</p>
+    <h1>Co-op Order Book</h1>
+    <p class="lede">A cooperative pools member money for one bulk order. The supplier sees a deposit only when the target is met, and the balance only after members confirm delivery. Short at the deadline, everyone is refunded.</p>
+  </div>
+  <p class="demo-note"><strong>Demo ledger.</strong> This page mirrors the realm rules with demo members and demo GNOT so judges can run the flow. It is not a live deployment; the realm source and deploy steps are in the repo README.</p>
+</header>
+
+<main class="spread">
+  <aside class="ticket" aria-label="Order summary">
+    <div class="stamp" id="stamp" aria-live="polite">OPEN</div>
+    <h2 id="orderTitle">Bale wheat seed order</h2>
+    <p class="item" id="orderItem">120 bags certified wheat seed, one supplier, delivery to the co-op store.</p>
+    <dl class="figures">
+      <div><dt>Target</dt><dd id="figTarget">1,000 GNOT</dd></div>
+      <div><dt>Raised</dt><dd id="figRaised">0 GNOT</dd></div>
+      <div><dt>Deposit share</dt><dd>30% at full funding</dd></div>
+      <div><dt>Released</dt><dd id="figReleased">0 GNOT</dd></div>
+      <div><dt>Deadline</dt><dd id="figDeadline">Block 1,000 (demo height <span id="figHeight">900</span>)</dd></div>
+    </dl>
+    <div class="bar" role="img" aria-label="Funding progress"><span id="barFill"></span><i class="target-mark"></i></div>
+    <p class="bar-label" id="barLabel">0 of 1,000 GNOT pooled</p>
+    <ol class="steps" id="steps">
+      <li data-step="open">Members contribute</li>
+      <li data-step="funded">Target met, deposit released</li>
+      <li data-step="votes">Delivery votes reach quorum</li>
+      <li data-step="delivered">Balance released</li>
+    </ol>
+  </aside>
+
+  <section class="ledger" aria-label="Member ledger">
+    <div class="ledger-head">
+      <h2>Member ledger</h2>
+      <label>Acting member
+        <select id="actor"></select>
+      </label>
+    </div>
+    <table>
+      <thead><tr><th>Member</th><th class="num">Paid</th><th>Share of target</th><th>Delivery vote</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="emptyState" hidden>No contributions yet. Pick a member and record the first payment; the ledger stamps FUNDED when the target is met.</p>
+
+    <div class="actions">
+      <div class="action">
+        <h3>Contribute</h3>
+        <label>Amount (GNOT) <input id="amount" type="number" min="1" step="10" value="250"></label>
+        <button id="btnContribute" class="primary">Record contribution</button>
+        <p class="hint" id="contributeHint"></p>
+      </div>
+      <div class="action">
+        <h3>Organiser</h3>
+        <button id="btnDeposit">Release 30% deposit to supplier</button>
+        <p class="hint" id="depositHint"></p>
+      </div>
+      <div class="action">
+        <h3>Delivery</h3>
+        <button id="btnVote">Confirm delivery as acting member</button>
+        <p class="hint" id="voteHint"></p>
+      </div>
+      <div class="action">
+        <h3>Deadline</h3>
+        <button id="btnExpire">Advance past deadline</button>
+        <button id="btnRefund">Refund acting member</button>
+        <p class="hint" id="refundHint"></p>
+      </div>
+    </div>
+
+    <div class="receipts">
+      <h3>Receipts</h3>
+      <ul id="receipts"><li class="muted">No receipts yet. Every money movement writes one line here, like the realm event log.</li></ul>
+    </div>
+    <button id="btnReset" class="quiet">Reset demo order</button>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer>
+  <p>Realm entry points: <code>CreateOrder</code>, <code>Contribute</code> (payable, exact ugnot), <code>ReleaseDeposit</code>, <code>ConfirmDelivery</code>, <code>Refund</code>, <code>Render</code>. Testnet deploy needs faucet GNOT; see README for the exact commands and gate.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

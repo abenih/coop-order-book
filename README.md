@@ -33,17 +33,36 @@ This realm makes the ledger public and the release rules automatic.
 
 ## Honest state, 15 December 2026
 
-Built and logic-tested. Not yet deployed to the Onyx testnet. Deploy
-needs a deployer key funded from the faucet at faucet.gno.land, which
-has an hCaptcha step a human or live browser must clear. No mainnet
-deployment is required for submission; mainnet matters only for the
-conditional Builder Retention prizes, and mainnet GNOT costs real money,
-so it is not attempted here.
+Built, formatted, linted and realm-tested on satira-twin with the
+official Gno toolchain (v1.9.0 source tree as GNOROOT):
 
-Realm tests are written but were not run in the build run that produced
-this pack: the Gno toolchain needs its source tree as GNOROOT, and that
-checkout was stopped by an execution-risk check pending approval. Run
-them before deploying, they are the first deploy step below.
+```
+gno fmt -diff ./...   # clean, no diff
+gno lint ./...        # clean, exit 0
+gno test -v ./...     # TestFullFlow, TestGuards, TestRefundAfterExpiry,
+                      # TestCreateValidation: all PASS, ok 1.81s
+node web/logic.test.mjs  # all assertions pass
+```
+
+Deployer key created: `g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x`
+(mnemonic and keybase passphrase in 1Password, never in this repo).
+Realm path: `gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder`.
+Intended live page once deployed:
+https://latest.testnets.gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder
+
+Not yet deployed: the deployer balance on Onyx (chain `onyx-1`) is
+still empty because funding it needs the hCaptcha step at
+faucet.gno.land, which a live browser or human must clear. That is the
+single remaining deploy gate; the addpkg command below is ready to run
+the moment the faucet lands. No mainnet deployment is required for
+submission; mainnet matters only for the conditional Builder Retention
+prizes, and mainnet GNOT costs real money, so it is not attempted here.
+
+## Screenshots (labelled demo ledger)
+
+![Co-op Order Book demo ledger, desktop](coop-desktop.png)
+
+![Co-op Order Book demo ledger, mobile](coop-mobile.png)
 
 ## Deploy to Onyx testnet (free, no card)
 
@@ -68,17 +87,28 @@ gnokey list   # copy the g1... address
 #    testnet (Onyx), clear the hCaptcha. Then confirm the balance:
 gnokey query bank/balances/<g1-addr> -remote https://rpc.latest.testnets.gno.land:443
 
-# 5. Set the module path to your own namespace, then deploy.
-#    Edit realm/gnomod.toml: module = "gno.land/r/<g1-addr>/cooporder"
+# 5. Module path is already set in realm/gnomod.toml to the deployer
+#    namespace. Deploy (keybase passphrase via stdin pipe from
+#    1Password, never typed into a file or screenshot):
 gnokey maketx addpkg \
-  -pkgpath "gno.land/r/<g1-addr>/cooporder" \
+  -pkgpath "gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder" \
   -pkgdir . \
   -gas-fee 5000ugnot -gas-wanted 5000000 \
   -chainid onyx-1 -remote https://rpc.latest.testnets.gno.land:443 \
+  -broadcast -insecure-password-stdin \
   cooporder
 
-# 6. Live at https://latest.testnets.gno.land/r/<g1-addr>/cooporder
-#    Create a demo order and run one contribution so Render shows state.
+# 6. Live at https://latest.testnets.gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder
+#    Then create one demo order and one contribution so Render shows
+#    real state, for example:
+#    gnokey maketx call -pkgpath "gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder" \
+#      -func CreateOrder -args "Bale seed order" \
+#      -args "120 bags certified wheat seed" -args "<supplier-g1>" \
+#      -args 1000000 -args 30 -args 100000 \
+#      -gas-fee 5000ugnot -gas-wanted 3000000 -chainid onyx-1 \
+#      -remote https://rpc.latest.testnets.gno.land:443 \
+#      -broadcast -insecure-password-stdin cooporder
+#    Contribute: same form, -func Contribute -args 1 -send 400000ugnot
 ```
 
 Storage deposit is about 100 ugnot per byte of code and state, paid from

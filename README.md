@@ -3,6 +3,11 @@
 Group-purchase escrow on Gno.land, built for the Gnome Tavern Hackathon
 (DoraHacks, submissions close 18 December 2026 01:00 UTC).
 
+Live on the Onyx testnet:
+https://latest.testnets.gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder
+Public repo: https://github.com/abenih/coop-order-book
+Demo video: `coop-demo.mp4` in this repo (84 seconds, captioned).
+
 A farmer cooperative pools member money for one bulk order from one
 supplier. The realm holds the pool. The supplier gets a deposit share
 only when the funding target is met, the balance only after a quorum of
@@ -40,7 +45,8 @@ official Gno toolchain (v1.9.0 source tree as GNOROOT):
 gno fmt -diff ./...   # clean, no diff
 gno lint ./...        # clean, exit 0
 gno test -v ./...     # TestFullFlow, TestGuards, TestRefundAfterExpiry,
-                      # TestCreateValidation: all PASS, ok 1.81s
+                      # TestCreateValidation: all PASS (re-run 15 Dec
+                      # evening on satira-twin, ok 1.55s)
 node web/logic.test.mjs  # all assertions pass
 ```
 

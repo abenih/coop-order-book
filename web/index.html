@@ -15,7 +15,7 @@
     <h1>Co-op Order Book</h1>
     <p class="lede">A cooperative pools member money for one bulk order. The supplier sees a deposit only when the target is met, and the balance only after members confirm delivery. Short at the deadline, everyone is refunded.</p>
   </div>
-  <p class="demo-note"><strong>Demo ledger.</strong> This page mirrors the realm rules with demo members and demo GNOT so judges can run the flow. It is not a live deployment; the realm source and deploy steps are in the repo README.</p>
+  <p class="demo-note"><strong>Demo ledger.</strong> This page mirrors the realm rules with demo members and demo GNOT so judges can run the flow without a wallet. The real realm is live on the Onyx testnet: <a href="https://latest.testnets.gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder">Order 1, raised 0.4 of 1 GNOT</a>. Source: <a href="https://github.com/abenih/coop-order-book">github.com/abenih/coop-order-book</a>.</p>
 </header>
 
 <main class="spread">
@@ -88,7 +88,7 @@
 </main>
 
 <footer>
-  <p>Realm entry points: <code>CreateOrder</code>, <code>Contribute</code> (payable, exact ugnot), <code>ReleaseDeposit</code>, <code>ConfirmDelivery</code>, <code>Refund</code>, <code>Render</code>. Testnet deploy needs faucet GNOT; see README for the exact commands and gate.</p>
+  <p>Realm entry points: <code>CreateOrder</code>, <code>Contribute</code> (payable, exact ugnot), <code>ReleaseDeposit</code>, <code>ConfirmDelivery</code>, <code>Refund</code>, <code>Render</code>. Live on Onyx: <a href="https://latest.testnets.gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder">latest.testnets.gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder</a>. Tests and deploy commands are in the repo README.</p>
 </footer>
 <script src="app.js"></script>
 </body>

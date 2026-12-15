@@ -37,24 +37,22 @@ Done:
    verified gone. Keybase passphrase pipe from 1Password proven in a
    simulate-only addpkg: chain reached, sole error "account does not
    exist" because the faucet has not funded it yet.
-6a. Demo video rendered: coop-demo.mp4, 84s, 1280x720, captioned,
-   real screenshots, frame-checked. Scene 6 honestly states the
-   faucet gate; re-cut that one scene with the live Render page after
-   deploy, then upload.
-
-Remaining, all live-browser gates for the parent lane:
-3. faucet.gno.land, Onyx Faucet (onyx-1), paste
-   g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x, clear hCaptcha. No card,
-   no identity. If hCaptcha needs Susan, that is her one tap.
-4. addpkg + CreateOrder + Contribute per README commands (ready to
-   paste, passphrase by 1Password pipe), capture Render URL
+3. Faucet funded and realm deployed live on Onyx (onyx-1),
+   15 December 2026. Render URL:
    https://latest.testnets.gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder
-   and screenshot.
+   Order 1 Bale seed order created, 0.4 GNOT contributed of the
+   1 GNOT target, state open, 1 member paid, deadline height
+   1979503. Screenshot in repo as coop-live.png.
+6a. Demo video re-cut with the live Render page: coop-demo.mp4,
+   84s, 1280x720, captioned, scene 6 (1:00-1:14) shows the live
+   Onyx page and URL, frame-checked at 0:59, 1:07 and 1:23.
+
+Remaining, live-browser gates for the parent lane:
 5. Publish this folder as a public GitHub repo (flagged public
-   commitment; no gh auth on VM or twin, needs signed-in fleet
-   GitHub route), MIT licence in place, README has screenshots,
-   setup and testnet path.
-6b. Upload coop-demo.mp4 (re-cut scene 6 first), get link.
+   commitment). gh auth exists on the Arch PC route (account
+   abenih), not on the VM or satira-twin. MIT licence in place,
+   README has live screenshot, setup and testnet path.
+6b. Upload coop-demo.mp4 to YouTube unlisted, get link.
 7. DoraHacks form on dorahacks@satiralabs.com: name, description
    below, repo link, testnet link, video link. Submit by
    17 December evening EAT, not at the 04:00 deadline.
@@ -67,4 +65,6 @@ realm; the supplier receives a deposit share only when the target is
 met, the balance only after a quorum of paying members confirms
 delivery, and everyone is refunded if the deadline passes short. A
 labelled demo ledger mirrors the realm rules so the full flow runs in
-a browser without a wallet.
+a browser without a wallet. Live on the Onyx testnet with Order 1
+(Bale seed order) raised 0.4 of 1 GNOT:
+https://latest.testnets.gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder

@@ -44,21 +44,30 @@ gno test -v ./...     # TestFullFlow, TestGuards, TestRefundAfterExpiry,
 node web/logic.test.mjs  # all assertions pass
 ```
 
-Deployer key created: `g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x`
+Deployer key: `g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x`
 (mnemonic and keybase passphrase in 1Password, never in this repo).
 Realm path: `gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder`.
-Intended live page once deployed:
+
+Deployed live on the Onyx testnet (chain `onyx-1`), 15 December 2026:
 https://latest.testnets.gno.land/r/g1rnelmur4yhnnr6p2my7dnv5rnajk232wagtd7x/cooporder
 
-Not yet deployed: the deployer balance on Onyx (chain `onyx-1`) is
-still empty because funding it needs the hCaptcha step at
-faucet.gno.land, which a live browser or human must clear. That is the
-single remaining deploy gate; the addpkg command below is ready to run
-the moment the faucet lands. No mainnet deployment is required for
-submission; mainnet matters only for the conditional Builder Retention
-prizes, and mainnet GNOT costs real money, so it is not attempted here.
+The live Render page shows real state: Order 1, Bale seed order,
+120 bags certified wheat seed, state open, raised 0.4 GNOT of 1 GNOT,
+1 member paid, 0 released to supplier, deadline height 1979503.
+Demo video `coop-demo.mp4` (84 seconds, captioned) walks the labelled
+demo ledger, then cuts to this live Render page at 1:00.
 
-## Screenshots (labelled demo ledger)
+No mainnet deployment is required for submission; mainnet matters
+only for the conditional Builder Retention prizes, and mainnet GNOT
+costs real money, so it is not attempted here.
+
+## Screenshots
+
+Live Onyx Render page, Order 1 raised 0.4 of 1 GNOT:
+
+![Co-op Order Book live on Onyx testnet](coop-live.png)
+
+Labelled demo ledger:
 
 ![Co-op Order Book demo ledger, desktop](coop-desktop.png)
 
